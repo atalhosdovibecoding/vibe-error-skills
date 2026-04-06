@@ -1,6 +1,6 @@
 # 🛡️ Vibe Error Skills
 
-> Stop the AI infinite loop. For real.
+> Pare o loop infinito da Inteligência Artificial. De verdade.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Skills](https://img.shields.io/badge/Skills-5%20included-brightgreen)](./skills/)
@@ -9,45 +9,45 @@
 [![Compatible with Antigravity](https://img.shields.io/badge/Antigravity-✅%20Skills-orange)](https://antigravity.dev)
 [![Compatible with Cursor](https://img.shields.io/badge/Cursor-✅%20cursorrules-00bcd4)](https://cursor.sh)
 
-A set of **5 production-grade skills** for Claude Code, Antigravity, Cursor, Windsurf, and any AI coding tool — that solve the **#1 vibe coding problem**: the AI breaks everything when your project gets big.
+Um conjunto de **5 skills de nível de produção** para Claude Code, Antigravity, Cursor, Windsurf e qualquer outra ferramenta de código de IA — que resolvem o **#1 problema do "vibe coding"**: a IA quebrar tudo quando o seu projeto começa a ficar grande.
 
 ---
 
-## 🎯 The Problem
+## 🎯 O Problema
 
-- You ask the AI to fix a button → it fixes the button **and breaks the database**
-- You start a new conversation → it **forgets everything** that was already working
-- You paste the error → it **invents a library** that doesn't exist, confidently
+- Você pede para a IA arrumar um botão → ela arruma o botão **e quebra o banco de dados**
+- Você começa uma nova conversa → a IA **esquece tudo** aquilo que já estava funcionando
+- Você cola um erro pra ela → ela **inventa uma biblioteca** que não existe, com 100% de confiança
 
-These 5 skills end that loop permanently.
+Essas 5 skills acabam com esse loop para sempre.
 
 ---
 
-## 📦 Skills at a Glance
+## 📦 Um Olhar Sobre as Skills
 
-| Command | What It Does | Use When |
+| Comando | O que faz | Quando usar |
 |---|---|---|
-| [`/fix-loop`](#fix-loop) | Surgical repair with 4-step triage, diff output, safety checklist | Something broke that was working |
-| [`/anchor`](#anchor) | Full context intake before any code — builds structured mental model | Starting a new conversation |
-| [`/debug-only`](#debug-only) | Scope-locked single error fix with root cause analysis | One specific error to fix |
-| [`/checkpoint`](#checkpoint) | Deep re-anchor every 5 sessions with health status and session rules | 5th+ conversation on same project |
-| [`/hallucination-check`](#hallucination-check) | Dependency verification with confidence levels and honest admission | AI generated code with unknown packages |
+| [`/fix-loop`](#fix-loop) | Reparo cirúrgico em 4 passos com triage, checklist de segurança e diff. | Algo que estava funcionando acabou de quebrar. |
+| [`/anchor`](#anchor) | Coleta de contexto completa antes de qualquer código — constrói um modelo mental estruturado. | Iniciando uma nova conversa / novo chat. |
+| [`/debug-only`](#debug-only) | Conserto de apenas UM erro (escopo travado) com análise de causa raiz. | Tem apenas um erro específico para arrumar. |
+| [`/checkpoint`](#checkpoint) | Re-ancoragem a cada 5 sessões com status de saúde (health) e regras da sessão. | A partir da 5ª conversa sobre o mesmo projeto. |
+| [`/hallucination-check`](#hallucination-check) | Verificação de dependências com níveis de confiança e admissão franca e honesta de erro. | IA gerou um código com pacotes ou métodos suspeitos / que você não conhece. |
 
 ---
 
-## 🚀 Installation
+## 🚀 Como Instalar
 
 ### Claude Code
 
 ```bash
-# Clone the repo
-git clone https://github.com/yourusername/vibe-error-skills.git
+# Clone o repositório
+git clone https://github.com/atalhosdovibecoding/vibe-error-skills.git
 
-# Copy all skills to your Claude skills directory
+# Copie todas as skills para o diretório de skills do Claude
 cp vibe-error-skills/skills/*.md ~/.claude/skills/
 ```
 
-Then use slash commands in any conversation:
+Depois, é só usar os comandos com `/` em qualquer conversa:
 
 ```
 /fix-loop
@@ -57,302 +57,240 @@ Then use slash commands in any conversation:
 /hallucination-check
 ```
 
-> **Verify installation:** Start a new Claude Code conversation and type `/anchor` — it should activate immediately.
+> **Verifique a instalação:** Inicie uma nova conversa no Claude Code e digite `/anchor` — deve ativar imediatamente.
 
 ---
 
 ### Antigravity
 
 ```bash
-# Inside your project directory
+# Dentro do diretório do seu projeto
 mkdir -p .agents/skills
 
-# Copy all skills
-cp path/to/vibe-error-skills/skills/*.md .agents/skills/
+# Copie todas as skills
+cp caminho/para/vibe-error-skills/skills/*.md .agents/skills/
 ```
 
-Activate by typing the command in conversation:
+Ative digitando diretamente na conversa:
 
 ```
 /fix-loop
 /anchor
 ```
 
-Or reference by name: *"use the debug-only skill"* / *"activate checkpoint"*
+Ou referencie por nome: *"use a skill debug-only"* / *"ative o checkpoint"*
 
-> **Note:** Skills in `.agents/skills/` are project-scoped. For global use, add them to your Antigravity global config.
+> **Nota:** As skills na pasta `.agents/skills/` valem apenas para aquele projeto. Para uso global, adicione-as na config global do Antigravity.
 
 ---
 
 ### Cursor / Windsurf
 
 ```bash
-# In your project root — append all skills
+# Na raiz do seu projeto — adicione todas as skills de uma vez
 cat vibe-error-skills/skills/*.md >> .cursorrules
 
-# Or add a single skill
+# Ou adicione apenas uma skill
 cat vibe-error-skills/skills/fix-loop.md >> .cursorrules
 ```
 
-Copy only the content **after** the YAML frontmatter (after the second `---` line).
+Copie os conteúdos **apenas após** o frontmatter YAML (ou seja, depois da segunda linha `---`).
 
-> **Performance tip for Cursor:** Add skills to `.cursorrules` selectively. Loading all 5 at once increases context size. Add only the ones you use most.
+> **Dica de performance para o Cursor:** Adicione skills no seu `.cursorrules` de forma seletiva. Carregar as 5 skills consome a janela de contexto. Adicione apenas as que você for usar.
 
 ---
 
-### ChatGPT Custom Instructions
+### Custom Instructions do ChatGPT
 
-1. Open **Settings → Personalization → Custom Instructions**
-2. Open a `.md` skill file and copy all content **after the frontmatter** (after the second `---`)
-3. Paste into the **"How would you like ChatGPT to respond?"** field
-4. For multiple skills, separate with `---` between each
+1. Vá em **Settings → Personalization → Custom Instructions**
+2. Abra um dos arquivos `.md` de skill e copie o texto **apenas após o frontmatter** (depois da segunda linha `---`)
+3. Cole na caixa **"Como você gostaria que o ChatGPT respondesse?"**
+4. Para várias skills, cole uma abaixo da outra separando por `---`.
 
-> **Best practice:** Use one skill per conversation goal. Don't paste all 5 at once — pick the one that matches your session type.
+> **Melhor prática:** Use uma skill por meta da conversa. Não cole as 5 de uma vez — escolha aquela que combina com o que você precisa agora.
 
 ---
 
 ### Gemini AI Studio
 
-1. Open a project or conversation in **Gemini AI Studio**
-2. Click **System Instructions** (top of the page)
-3. Copy the skill content (after the frontmatter `---`)
-4. Paste and click **Save**
+1. Abra um projeto ou conversa no **Gemini AI Studio**
+2. Clique em **System Instructions** (Instruções do Sistema) no topo da página
+3. Copie o corpo do arquivo da skill (após o frontmatter `---`)
+4. Cole e clique em **Save**
 
 ---
 
-### Any Other AI Tool
+### Qualquer Outra Ferramenta de IA
 
-Every skill is a plain-text prompt. Paste the body of any `.md` file (after the frontmatter) directly into:
-- System prompt fields
-- Custom instruction boxes
-- Context files (`.clinerules`, `.aiderignore`, etc.)
-- Chat at the start of a session
+Toda skill é essencialmente um prompt de texto simples. Cole o corpo de qualquer arquivo `.md` (após o frontmatter) diretamente em:
+- Campos de System Prompt
+- Boxes de Instruções Customizadas
+- Arquivos de contexto (`.clinerules`, `.aiderignore`, etc.)
+- Em uma mensagem no chat logo no início da conversa
 
 ---
 
-## 📖 How to Use Each Skill
+## 📖 Como Usar Cada Skill
 
 ---
 
 ### /fix-loop
 
-**Trigger:** Something broke that was working before.
+**Gatilho:** Algo estava funcionando e do nada quebrou.
 
-**What it does:**
-1. Audits the last 3 AI responses as a structured diff
-2. Identifies the single culprit change with a triage report
-3. Reverts **only** that change with a marked code block
-4. Runs a 6-item safety checklist before confirming
-5. Escalates to 3-hypothesis mode if the same fix fails twice
+**Como age:**
+1. Audita as últimas 3 respostas da IA e fornece um *diff* estruturado.
+2. Identifica com um relatório a única mudança que foi a suposta culpada.
+3. Reverte **apenas** essa mudança através de blocos de comentários demarcados.
+4. Faz um checklist mental de segurança (6 itens) antes de pedir confirmação.
+5. Em caso de dupla falha, aciona o "modo de alerta" para bolar 3 diferentes hipóteses sem tentar adivinhar cegamente o código novo.
 
-**Usage example:**
+**Exemplo Prático (Exemplo de Chat):**
 ```
-User: The login is broken after you added the new profile page.
-AI: /fix-loop [activates]
+Usuário: O login quebrou depois que você botou aquela página de perfil novo.
+IA: /fix-loop [ativa automaticamente]
 
-→ AI outputs the audit log
-→ AI identifies: "auth middleware was changed in response -2"
-→ AI reverts only that function
-→ AI confirms: "Fix applied. Please test by logging in."
+→ IA joga no chat o log do que ela alterou (Audit log)
+→ IA aponta: "Alterei o middleware de autenticacao na Resposta -2"
+→ IA reverte apenas essa funçao específica
+→ IA fala: "O fix foi aplicado. Checa o login agora."
 ```
 
-**Do NOT use for:** New features, refactors, or improvements. Only for regressions.
+**ATENÇÃO:** Só repare "regressões" (código antigo corrompido). Não use essa skill para novos features.
 
 ---
 
 ### /anchor
 
-**Trigger:** Starting a new conversation about an existing project.
+**Gatilho:** Começando um novo chat sobre um projeto existente.
 
-**What it does:**
-1. Sends 7 structured context questions in one message
-2. Builds a visual project anchor table (stack, protected areas, rules, danger zones)
-3. Asks 3 risk-focused clarifying questions
-4. Declares session scope in writing before any code
+**Como age:**
+1. Dispara um form de 7 perguntinhas de cara antes de escrever linha de código.
+2. Com suas respostas, forma a "Tabela Anchor" fixando o tech stack, o que tá rolando e as "Zonas de Perigo".
+3. Lança 3 perguntas investigadoras antes de qualquer erro real acontecer.
+4. Monta e declara o Escopo (eu VOU mexer nisso e NÃO VOU mexer naquilo).
 
-**Usage example:**
+**Exemplo Prático (Exemplo de Chat):**
 ```
-User: /anchor  [at the start of a new chat]
+Usuário: /anchor  [novo chat]
 
-→ AI sends 7-question intake form
-→ User fills in answers
-→ AI outputs the structured anchor table
-→ AI commits: "I will work on X and NOT touch Y"
+→ IA lista as 7 perguntas 
+→ Usuário responde de forma curta
+→ IA desenha na tela a tabela (A ⚓ Âncora)
+→ IA promete: "Meu pacto de sessão: focarei em X, não quebrarei Y."
 ```
 
-**Best practice:** Run this at the start of **every** new conversation, not just the first one. AI context resets between conversations.
+**Dica valiosa:** Rode antes de **TODO** novo chat, pois o contexto sempre reseta.
 
 ---
 
 ### /debug-only
 
-**Trigger:** You have one specific error and want it fixed — nothing else.
+**Gatilho:** Você colou de cara um errão vermelho da tela. Arruma isso sem viajar e mudar meu código!
 
-**What it does:**
-1. Classifies the error type before any code
-2. Explains the root cause in plain language
-3. Declares exact scope: what changes, what stays untouched
-4. Delivers the full fixed file with marked changes
-5. Flags any other bugs noticed but keeps them out of scope
-
-**Usage example:**
-```
-User: /debug-only
-Error: "Cannot read properties of undefined (reading 'map')"
-File: src/components/ProductList.tsx line 42
-
-→ AI classifies: Runtime error, data access
-→ AI explains: "The products array is undefined on first render"
-→ AI declares scope: only ProductList.tsx, only the map() call
-→ AI delivers fix with // DEBUG-ONLY markers
-→ AI notes: "I noticed an unused import in line 3 — flagged for later, not touched now"
-```
-
-**Do NOT use for:** Situations where you're not sure what the error is. Use `/fix-loop` instead.
+**Como age:**
+1. Classifica a natureza do erro (rede, runtime, lógica, syntax).
+2. Traz a "causa-raiz" super mastigada, linguagem de ser humano (nada de nomes bisonhos de bibliotecas sem avisar o porquê).
+3. "Scope Declaration": Avisa em qual arquivo (às vezes 1 linha só) vai tocar e jura que nada mais vai voar fora.
+4. Passa o código inteiro consertado.
+5. Sugere uma mini auditoria, anotada em bloco, se pescar algum código suspeito do lado sem alterá-lo.
 
 ---
 
 ### /checkpoint
 
-**Trigger:** You're starting the 5th+ conversation on the same project.
+**Gatilho:** Já passou uns 5 longos bate-papos e a máquina começa a ter mal de Alzheimer no seu projeto gigante. 
 
-**What it does:**
-1. Sends a 7-question status report request
-2. Rebuilds a full mental model with health indicator (🟢/🟡/🔴)
-3. Captures lessons learned from previous sessions
-4. Sets explicit session rules and asks for confirmation
-5. Adds drift detection to every response in the session
+**Como age:**
+1. Manda 7 perguntas super rápidas sobre o estado atual do projeto (Tá estragado? Tá lindo? O que você montou hoje?)
+2. Renova e fortifica todo o contexto montando um balanço das "Lições Aprendidas".
+3. Crava na tela as regras absolutas (não inventar nome de variável, só alterar o escopo).
+4. Aplica "Prevenção de Fuga de Escopo" na IA para o resto do chat.
 
-**Usage example:**
-```
-User: /checkpoint  [at start of 6th conversation about the project]
-
-→ AI sends status report questions
-→ User answers: "we fixed auth, now working on payments, don't touch the cart"
-→ AI outputs checkpoint summary with health: 🟢 Stable
-→ AI commits to session rules
-→ User confirms → work begins with drift protection active
-```
-
-**Pro tip:** Combine `/anchor` (session 1) + `/checkpoint` (session 5+) for maximum context stability.
+**Comba que é Sucesso:** 
+Comece o dia ou o projeto com `/anchor`. Depois de uns 5 passos longos? `/checkpoint` antes que a Inteligência quebre tudo com alucinação. 
 
 ---
 
 ### /hallucination-check
 
-**Trigger:** AI generated code with packages or methods you've never heard of.
+**Gatilho:** A IA invocou uma importação bizarra ou método tirado da cartola de bibliotecas e agora tá estourando dependência na sua tela.
 
-**What it does:**
-1. Inventories every dependency, API, and method used
-2. Assigns a confidence level: ✅ Verified / ⚠️ Uncertain / ❌ Suspect
-3. Files an honest hallucination declaration for each invented item
-4. Delivers verified replacement code with real docs links
-5. Outputs a final report table with action taken per item
-
-**Usage example:**
-```
-User: /hallucination-check  [after AI generated code with unknown packages]
-
-→ AI lists: axios (✅), supabase.rpc() (⚠️ uncertain), magicParser.extract() (❌ suspect)
-→ AI declares: "magicParser does not exist. I invented it."
-→ AI delivers corrected code using a real verified package
-→ Final table shows: 1 hallucination found, replaced with [real-lib]
-```
-
-**Run this proactively:** Before installing any package the AI recommended that you can't find on npm/pip.
+**Como age:**
+1. Checagem mental para todos e quaisquer dados de bibliotecas utilizados no último bloco (React, pacotes nativos, APIs restritas).
+2. Traça em tabela visual um selo de ✅ (Real) , ⚠️ (Duvidoso), ou ❌ (Fantasma inventado).
+3. Declara explicitamente a você o erro "Honesty Contract: Esse pacote não existe". Sem desculpas evasivas.
+4. Fornece código limpo de alteração pra biblioteca REAIS apenas, juntamente ao link das docs legítimas.
 
 ---
 
-## 🔥 Power Combos
+## 🔥 Combos de Poder (Power Combos)
 
-| Situation | Skills to Use |
+| Situação | Combo a se usar |
 |---|---|
-| Starting a project after a long break | `/checkpoint` → then work |
-| AI broke the app during a refactor | `/fix-loop` → confirm → `/anchor` for next session |
-| Code passes lint but doesn't work at runtime | `/hallucination-check` → `/debug-only` |
-| Starting a completely new AI conversation mid-project | `/anchor` (always) |
-| AI keeps "forgetting" your project rules | `/anchor` + add rules to session commitment |
-| Shipping AI-generated code to production | `/hallucination-check` (mandatory) |
+| Voltando pro projeto após semanas | `/checkpoint` → depois manda bala |
+| A IA arrebentou a main e seu código chora | `/fix-loop` → assim que der verde → `/anchor` de alívio e segurança |
+| Seu código rodou normal pro linter, mas explode o app na web | `/hallucination-check` → proativamente embola o erro com `/debug-only` |
+| Mandar código pra PR / Produção? | Nunca dispense rodar um rápido `/hallucination-check` (obrigatório!) |
 
 ---
 
-## 📁 Repository Structure
+## 📁 A Estrutura do Repositório
 
 ```
 vibe-error-skills/
-├── README.md                        ← This file
+├── README.md                        ← Este mesmíssimo arquivo
 └── skills/
-    ├── fix-loop.md                  ← v2.0: 4-step surgical repair with triage
-    ├── anchor.md                    ← v2.0: Full context intake with anchor table
-    ├── debug-only.md                ← v2.0: Scope-locked error fix with certainty gate
-    ├── checkpoint.md                ← v2.0: Deep re-anchor with drift detection
-    └── hallucination-check.md       ← v2.0: Dependency verification with confidence levels
+    ├── fix-loop.md                  ← Reparo blindado (v2.0)
+    ├── anchor.md                    ← Onboarding perfeito da IA (v2.0)
+    ├── debug-only.md                ← Caça a de Bug travada ao alvo (v2.0)
+    ├── checkpoint.md                ← Fita isolante pra "amnésia" da IA (v2.0)
+    └── hallucination-check.md       ← Soro da verdade para dependências fakes (v2.0)
 ```
 
 ---
 
-## 🛠️ Compatibility
+## 🛠️ Compatibilidade de Ferramentas
 
-| Tool | Status | Install Method |
+| IA / Editor | Status Funcional | Como colocar |
 |---|---|---|
-| Claude Code | ✅ Native slash commands | `cp skills/*.md ~/.claude/skills/` |
-| Antigravity | ✅ Native skills | Drop into `.agents/skills/` |
-| Cursor | ✅ Via `.cursorrules` | `cat skills/*.md >> .cursorrules` |
-| Windsurf | ✅ Via system prompt | Paste into system instructions |
-| ChatGPT | ✅ Via custom instructions | Paste into "How to respond" field |
-| Gemini AI Studio | ✅ Via system instructions | Paste into system instructions box |
-| Aider | ✅ Via conventions file | Add to `.aider.conf.yml` or paste at session start |
-| Any AI tool | ✅ Paste the prompt | Copy skill body into any system prompt field |
+| Claude Code | ✅ Native slash | `cp skills/*.md ~/.claude/skills/` |
+| Antigravity | ✅ Native skills | Arremesse p/ dentro de `.agents/skills/` |
+| Cursor | ✅ Via `.cursorrules` | Só usar `cat skills/*.md >> .cursorrules` |
+| Windsurf | ✅ Via system prompt | Copia e cola em blocos de contexto master |
+| ChatGPT | ✅ Instructions | Vá na caixa "How to respond" |
+| Gemini Studio| ✅ Inst. do Sistema | Vá direto para instruções base e cole a Rule |
+| Aider | ✅ `.aider.conf` | Regras base, adicione `conventions file` p/ carregar via txt. |
 
 ---
 
-## 🤝 Contributing
+## 🤝 Quer Dar um Help (Contribuir)?
 
-Got a skill idea? Your PR is welcome.
+Passou perrengue de código vibe com outro tipo de desastre, formatação, loop temporal ou alucinação que falhou nessas 5 regras mágicas? 
+Abra um **PR (Pull Request)**.
 
-**To contribute a new skill:**
-
-1. Fork this repo
-2. Create `skills/your-skill-name.md`
-3. Follow the frontmatter format:
-
-```yaml
----
-name: your-skill-name
-version: 1.0
-description: One clear sentence on what this skill prevents or fixes.
-author: your-github-username
-tags: [relevant, tags]
-trigger: /your-command
----
-```
-
-4. Write the skill in the same format: Quick Start → Steps → Core Constraint
-5. Test in at least 2 AI tools before submitting
-6. Open a PR with: what the skill prevents, a real-world scenario where you needed it
-
-**What we're looking for:**
-- Skills that prevent specific, real failure modes
-- Direct, jargon-free language
-- One skill = one clearly defined behavior
-- No overlap with existing skills (or a clear reason why a variant is needed)
+**Pra mandar uma regra nova maneira:**
+1. Sua Branch (Fork via Github).
+2. Documento lá em `skills/sua-ideia-maneirassa.md`.
+3. Siga o front-matter limpo e bonitão (Name, description, tag/version).
+4. Sem termos puramente difíceis e robóticos — a ideia são ações atômicas.
 
 ---
 
-## 📜 License
+## 📜 Licença (Livreira total)
 
-MIT — use freely in personal or commercial projects.
+Totalmente MIT — use nos cantos de startups, freelas e onde der na telha para domarmos os perrengues em código em paz!
 
 ---
 
-## 🙏 Credits
+## 🙏 E claro, Créditos...
 
-Built for developers who ship with AI and need guardrails that actually work.
+Projetos grandiosos desabam rápido sob falhas crônicas e devaneios das AIs recentes... 
 
-> *"The best AI session is the one where nothing breaks that was already working."*
+> *"A melhor sessão guiada por IA, é aquela na qual a própria IA não quebra as peças que a pouco acabavam de compor um sucesso perfeito."*
 
 ---
 
 <p align="center">
-  <strong>🛡️ Stop the loop. Ship with confidence.</strong>
+  <strong>🛡️ Pare o Loop de Erro. E faça Deploys Gigantes. </strong>
 </p>
